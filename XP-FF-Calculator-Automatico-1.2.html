@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091c">
+<title>XP-FF Calculator 1.1</title>
+<style>
+:root{--bg:#090711;--panel:#151020;--panel2:#1d1230;--line:#48206f;--purple:#a100ff;--violet:#6d16d9;--green:#20e66b;--muted:#b9adc9;--white:#f7f2ff;--yellow:#ffd52a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#291044 0,transparent 38%),linear-gradient(135deg,#080610,#10091b 60%,#080610);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 22px;border-bottom:1px solid #512078;display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;background:#0b0714ed;backdrop-filter:blur(12px);z-index:5}
+.brand{font-weight:1000;font-style:italic;font-size:clamp(22px,4vw,32px);letter-spacing:-1px}.brand span{color:#c000ff}.tag{font-size:11px;letter-spacing:3px;color:#d6c5ec}
+.wrap{max-width:1250px;margin:auto;padding:22px}.hero{background:linear-gradient(115deg,#24103b,#100b1d 65%,#24103b);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 15px 45px #0008}
+.player{display:flex;align-items:center;gap:16px}.avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#a100ff,#260d4b);border:3px solid #bd43ff;font-size:32px}.sub{color:var(--muted);font-size:13px}.idline{font-size:27px;font-weight:900;letter-spacing:1px}.actions{display:flex;gap:9px;flex-wrap:wrap}
+button{border:0;border-radius:11px;padding:12px 16px;color:white;font-weight:800;background:linear-gradient(120deg,#9410e8,#5600a9);cursor:pointer}button.secondary{background:#21172f;border:1px solid #69438c}button.green{background:linear-gradient(120deg,#18d65f,#078a42)}button:disabled{opacity:.55;cursor:wait}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #59327b;background:#090711;color:white;font-size:16px;outline:none}input:focus{border-color:#bd43ff}.idinput{max-width:190px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px;margin-top:16px}.card{background:linear-gradient(145deg,#181124,#100c19);border:1px solid #48206f;border-radius:18px;padding:18px;min-width:0}.card h2{margin:0 0 15px;font-size:19px}.stats{grid-column:span 12;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{text-align:center;padding:10px;border-right:1px solid #39234e}.stat:last-child{border:0}.stat strong{display:block;font-size:clamp(23px,4vw,32px);color:#d04cff}.stat small{color:var(--muted)}.half{grid-column:span 6}.third{grid-column:span 4}.full{grid-column:span 12}.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.field{flex:1;min-width:130px}.field label{display:block;color:#d8c9e9;margin-bottom:7px;font-size:13px}.big{font-size:34px;font-weight:950;color:#d34bff}.greenText{color:var(--green)}.yellow{color:var(--yellow)}.modegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.mode{background:#0d0916;border:1px solid #40245b;border-radius:12px;padding:12px;text-align:center}.mode b{display:block;font-size:23px;color:#d44bff}.mode span{font-size:12px;color:var(--muted)}.notice{color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px}.status{font-size:13px;color:var(--muted);margin-top:10px}.timer{font-size:clamp(38px,8vw,58px);font-weight:950;text-align:center;letter-spacing:2px;margin:10px 0 18px}.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.progress{height:10px;border-radius:20px;background:#342443;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7e00df,#d83fff)}.simrow{display:flex;gap:8px;flex-wrap:wrap}.simrow button{flex:1;min-width:70px}.foot{text-align:center;color:#8e7aa5;padding:28px 12px;font-size:12px}
+@media(max-width:760px){.wrap{padding:13px}.half,.third{grid-column:span 12}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border:0}.modegrid{grid-template-columns:repeat(2,1fr)}header{padding:14px}.tag{display:none}.hero{padding:17px}.idline{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="brand">XP-FF <span>CALCULATOR 1.1</span></div><div class="tag">CALCULE • ACOMPANHE • EVOLUA</div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="player"><div class="avatar">♛</div><div><div class="sub">ID DO JOGADOR</div><div class="idline" id="shownId">92008184</div><div class="status" id="profileStatus">ID salvo neste dispositivo</div><div class="sub" id="playerLevel">Nível: —</div></div></div>
+ <div class="actions"><input class="idinput" id="playerId" inputmode="numeric" maxlength="15" value="92008184" aria-label="ID do jogador"><button id="lookup">Buscar jogador</button></div>
+</section>
+
+<section class="grid">
+ <div class="card stats">
+  <div class="stat"><small>PARTIDAS BR</small><strong id="brTotal">—</strong></div>
+  <div class="stat"><small>VITÓRIAS BR</small><strong id="brWins">—</strong></div>
+  <div class="stat"><small>PARTIDAS CS</small><strong id="csTotal">—</strong></div>
+  <div class="stat"><small>TOTAL GERAL</small><strong id="allTotal">—</strong></div>
+ </div>
+ <div class="card full">
+  <h2>⚔ Estatísticas por modo</h2>
+  <div class="modegrid">
+   <div class="mode"><span>SOLO · PARTIDAS</span><b id="solo">—</b></div><div class="mode"><span>DUO · PARTIDAS</span><b id="duo">—</b></div><div class="mode"><span>SQUAD · PARTIDAS</span><b id="squad">—</b></div><div class="mode"><span>CLASH SQUAD</span><b id="clash">—</b></div>
+  </div>
+  <div class="notice">As estatísticas serão carregadas pela consulta automática quando a API conectada fornecer esses dados. Campos não retornados pela fonte aparecem como “—”.</div>
+  <div class="status" id="statsStatus">Digite o ID e toque em Buscar jogador.</div>
+ </div>
+ <div class="card half">
+  <h2>⚡ Calculadora de XP</h2>
+  <div class="row"><div class="field"><label>XP restante para o próximo nível</label><input id="xpLeft" type="number" min="0" placeholder="Aguardando dado de XP"></div></div>
+  <div class="progress"><i id="xpProgress"></i></div>
+  <div class="sub" id="xpSourceNote">A fonte conectada precisa disponibilizar o XP restante para preencher este campo automaticamente. Estimativa: 325 XP e 8 minutos por partida.</div>
+  <div class="row" style="margin-top:14px"><div class="field"><div class="sub">PARTIDAS ESTIMADAS</div><div class="big" id="matchesNeed">126</div></div><div class="field"><div class="sub">TEMPO ESTIMADO</div><div class="big" id="timeNeed">16h 48m</div></div></div>
+ </div>
+ <div class="card half">
+  <h2>◷ Simulação de tempo</h2><div class="simrow"><button data-hours="1">1 hora</button><button data-hours="5">5 horas</button><button data-hours="10">10 horas</button><button data-hours="24">24 horas</button></div>
+  <div style="text-align:center;margin-top:20px"><div class="sub" id="simLabel">XP estimado em 1 hora</div><div class="big greenText" id="simXP">+ 2.437 XP</div><div class="sub" id="simMatches">Aproximadamente 7 partidas</div></div>
+ </div>
+
+</section>
+<div class="foot">XP-FF Calculator 1.1 · Ferramenta independente, não oficial da Garena.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('xpff_'+k))??d}catch{return d}},set(k,v){localStorage.setItem('xpff_'+k,JSON.stringify(v))}};
+// Configure this with the HTTPS URL of your own backend Worker after deployment.
+const API_BASE='COLE_A_URL_DO_SEU_WORKER_AQUI';
+function fmt(n){return Number(n||0).toLocaleString('pt-BR')}
+function num(obj,keys){for(const k of keys){const v=obj?.[k];if(v!==undefined&&v!==null&&v!=='')return Number(v)}return null}
+function first(...v){return v.find(x=>x!==undefined&&x!==null&&x!=='')??null}
+function setText(id,v){$(id).textContent=v===null?'—':fmt(v)}
+function showStats(s){setText('solo',s.solo);setText('duo',s.duo);setText('squad',s.squad);setText('clash',s.clash);const br=[s.solo,s.duo,s.squad].filter(x=>x!==null).reduce((a,b)=>a+b,0);const hasBR=[s.solo,s.duo,s.squad].some(x=>x!==null);setText('brTotal',hasBR?br:null);setText('csTotal',s.clash);setText('allTotal',hasBR||s.clash!==null?br+(s.clash||0):null);setText('brWins',s.wins)}
+function calc(){const raw=$('xpLeft').value;const xp=raw===''?null:Math.max(0,Number(raw)||0);if(xp===null){$('matchesNeed').textContent='—';$('timeNeed').textContent='—';$('xpProgress').style.width='0%';return}const m=Math.ceil(xp/325),mins=m*8;$('matchesNeed').textContent=fmt(m);$('timeNeed').textContent=Math.floor(mins/60)+'h '+(mins%60)+'m';$('xpProgress').style.width=(xp===0?100:Math.max(0,Math.min(100,100-xp/(xp+325)*100)))+'%'}
+$('xpLeft').oninput=calc;calc();
+document.querySelectorAll('[data-hours]').forEach(b=>b.onclick=()=>{const h=Number(b.dataset.hours),m=Math.floor(h*60/8),xp=m*325;$('simLabel').textContent='XP estimado em '+h+' hora(s)';$('simXP').textContent='+ '+fmt(xp)+' XP';$('simMatches').textContent='Aproximadamente '+fmt(m)+' partidas (estimativa matemática).'});
+async function lookup(){const id=$('playerId').value.trim();if(!/^\d{5,15}$/.test(id)){alert('Digite um ID numérico válido.');return}store.set('id',id);$('shownId').textContent=id;$('lookup').disabled=true;$('profileStatus').textContent='Consultando fontes de dados…';$('statsStatus').textContent='Buscando perfil e estatísticas…';try{if(API_BASE.includes('COLE_A_URL'))throw new Error('A integração ainda não foi configurada. É necessário publicar o servidor intermediário e conectar uma chave de API.');const r=await fetch(API_BASE.replace(/\/$/,'')+'/player?uid='+encodeURIComponent(id));if(!r.ok)throw new Error('A consulta retornou HTTP '+r.status);const data=await r.json();if(!data||data.error)throw new Error(data?.error||'Jogador não encontrado.');const p=data.info?.basicInfo||data.info?.playerInfo||data.info||{};const st=data.stats||{};$('shownId').textContent=first(p.accountId,id);$('profileStatus').textContent=first(p.nickname,'Perfil encontrado');$('playerLevel').textContent='Nível: '+(first(p.level,'—'));const solo=st.brCareer_solo||{},duo=st.brCareer_duo||{},squad=st.brCareer_squad||{};const soloMatches=num(solo,['matches','matchCount','games','totalMatches']);const duoMatches=num(duo,['matches','matchCount','games','totalMatches']);const squadMatches=num(squad,['matches','matchCount','games','totalMatches']);const wins=[num(solo,['wins','winCount']),num(duo,['wins','winCount']),num(squad,['wins','winCount'])].filter(x=>x!==null).reduce((a,b)=>a+b,0);const hasWins=[solo,duo,squad].some(o=>num(o,['wins','winCount'])!==null);showStats({solo:soloMatches,duo:duoMatches,squad:squadMatches,clash:null,wins:hasWins?wins:null});$('statsStatus').textContent='Dados recebidos da API. Clash Squad e XP restante não são fornecidos por este endpoint.';store.set('lastPlayer',{id,info:data.info,stats:data.stats});}catch(e){$('profileStatus').textContent='Não foi possível concluir a consulta';$('statsStatus').textContent=e.message;console.error(e)}finally{$('lookup').disabled=false}}
+$('lookup').onclick=lookup;$('playerId').value=store.get('id','92008184');$('shownId').textContent=$('playerId').value;
+</script>
+</body></html>
